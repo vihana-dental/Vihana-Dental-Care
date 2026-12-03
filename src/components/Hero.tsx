@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Calendar, Star, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { CLINIC_INFO, whatsAppBotHref } from '../data/clinicData';
@@ -75,43 +75,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onRevealed }) => {
     return () => { cancelled = true; };
   }, []);
 
-  // Adopt the photo index.html already painted (#boot-hero) rather than
-  // painting a second copy — see the comment on Panel 1 below. Decided once,
-  // on first render, so React never renders its own <picture> alongside it.
-  const photoPanelRef = useRef<HTMLDivElement>(null);
-  const [adoptBootHero] = useState(
-    () => typeof document !== 'undefined' && !!document.querySelector('#boot-hero picture')
-  );
-  // The HTML photo is left exactly where it is in the DOM (moving or
-  // re-inserting it makes Chrome report a fresh LCP paint) and only lined up
-  // with this panel, which is transparent while adopting. On unmount (another
-  // tab/route) it is removed, so a later visit renders the React <picture>.
-  useLayoutEffect(() => {
-    if (!adoptBootHero) return;
-    const boot = document.getElementById('boot-hero');
-    const panel = photoPanelRef.current;
-    if (!boot || !panel) return;
-    // index.html already places it below the 97px header; this only corrects
-    // it if the layout above the panel differs, and only writes when the
-    // value actually changes.
-    const align = () => {
-      const r = panel.getBoundingClientRect();
-      const top = `${Math.round(r.top + window.scrollY)}px`;
-      const height = `${Math.round(r.height)}px`;
-      if (boot.style.top !== top) boot.style.top = top;
-      if (boot.style.height !== height) boot.style.height = height;
-    };
-    align();
-    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(align) : null;
-    ro?.observe(document.body);
-    ro?.observe(panel);
-    window.addEventListener('resize', align);
-    return () => {
-      ro?.disconnect();
-      window.removeEventListener('resize', align);
-      boot.remove();
-    };
-  }, [adoptBootHero]);
+  // index.html paints this same photo as #boot-hero before any JS runs, so
+  // Chrome records it as the page's largest paint. It stays painted (z-index
+  // 0, just under this panel) while React renders its own copy on top: the
+  // React copy starts below the header, so it is never larger than the HTML
+  // one and never becomes a new, later LCP. Previously #boot-hero sat at
+  // z-index -1 behind the app's opaque background, was never painted in
+  // time, and LCP waited for the whole JS bundle. Removed when the hero
+  // unmounts so it cannot show through another tab.
+  useEffect(() => () => document.getElementById('boot-hero')?.remove(), []);
 
   const welcomePanelRef = useRef<HTMLDivElement>(null);
   const [revealed, setRevealed] = useState(false);
@@ -171,17 +143,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onRevealed }) => {
       {/* ---------------- Panel 1 — the photograph ---------------- */}
       {/* Self-contained: exactly one viewport tall, its own image, nothing
           reaching into Panel 2. */}
-      <div ref={photoPanelRef} className={`relative h-screen w-full overflow-hidden ${adoptBootHero ? '' : 'bg-slate-950'}`}>
-        {/* On a first load of the home page, index.html has already painted
-            this exact photo as #boot-hero (see the effect above); it shows
-            through this transparent panel instead of React rendering a second
-            copy. A second, later-painted copy became the page's LCP element
-            and tied LCP to the whole JS bundle; reusing the HTML one keeps
-            LCP at the moment the HTML photo painted. The React <picture> below only
-            renders when there is nothing to adopt (e.g. arriving here from
-            another route, where index.html removes #boot-hero).
-
-            Two purpose-cropped images, swapped by viewport via <picture> —
+      <div className="relative h-screen w-full overflow-hidden bg-slate-950">
+        {/* Two purpose-cropped images, swapped by viewport via <picture> —
             the desktop 16:9 frame and the mobile 9:16 portrait crop are
             baked as separate files (see the const block above), each with a
             WebP source and a JPEG fallback for browsers that can't decode
@@ -190,7 +153,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onRevealed }) => {
             before JPEG within each breakpoint, and the plain <img> at the
             end (JPEG) is what renders if the browser ignores every
             <source>. */}
-        {!adoptBootHero && <picture>
+        <picture>
           <source media="(max-width: 1023px)" srcSet={heroPhotoMobileWebp} type="image/webp" />
           <source media="(max-width: 1023px)" srcSet={heroPhotoMobileJpg} type="image/jpeg" />
           <source media="(min-width: 1024px)" srcSet={heroPhotoDesktopWebp} type="image/webp" />
@@ -209,7 +172,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onRevealed }) => {
             className="w-full h-full object-cover hero-settle"
             referrerPolicy="no-referrer"
           />
-        </picture>}
+        </picture>
         {/* A short fade at the very bottom into Panel 2's navy, so the seam
             between the bright photo and the solid welcome background reads
             as a deliberate transition rather than a hard cut. */}

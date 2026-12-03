@@ -53,9 +53,13 @@ export function renderPage(template: string, data: PageData): string | null {
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/g, '');
   html = html.replace(/<link rel="preload" as="image" href="\/images\/hero-[^>]*>\s*/g, '');
   html = html.replace(/<div id="boot-hero"[\s\S]*?<\/picture><\/div>\s*/, '');
+  // The intro loader (and the inline script that decides whether it shows)
+  // is home-page only too.
+  html = html.replace(/<div id="boot-loader"[\s\S]*?<\/div><span class="vihana-loader__sr-only">[\s\S]*?<\/span><\/div>\s*<script>[\s\S]*?<\/script>\s*/, '');
   // The home page's no-JS fallback (its own H1 and contact block); these pages
-  // are already fully rendered in the HTML.
-  html = html.replace(/<noscript>[\s\S]*?<\/noscript>\s*/, '');
+  // are already fully rendered in the HTML. Matched by its <div> so the
+  // head's <noscript><style> for the loader is left alone.
+  html = html.replace(/<noscript>\s*<div[\s\S]*?<\/noscript>\s*/, '');
 
   const ld = meta.jsonLd.map((obj) => `    <script type="application/ld+json">${safeJson(obj)}</script>`).join('\n');
   html = html.replace('</head>', () => `${ld}\n  </head>`);

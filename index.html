@@ -231,15 +231,28 @@
         window.addEventListener('load', function () { setTimeout(load, 6000); });
       })();
     </script>
+    <!-- The intro loader (#boot-loader, below) is static HTML so it is the very
+         first thing painted, before the hero photo. Hidden without JavaScript,
+         and faded out by CSS after 6s if the app never loads to remove it. -->
+    <noscript><style>#boot-loader{display:none}</style></noscript>
+    <style>@keyframes boot-loader-failsafe{to{opacity:0;visibility:hidden}}#boot-loader{animation:boot-loader-failsafe .35s ease 6s forwards}</style>
   </head>
   <body>
+    <!-- Intro loader, painted with the HTML (styles come from
+         src/components/InitialLoader.css, inlined into the built page).
+         Shown once per browser session on the home page only; InitialLoader.tsx
+         fades it out and removes it. -->
+    <div id="boot-loader" class="vihana-loader" role="status" aria-live="polite" aria-label="Loading"><div class="vihana-loader__content"><img class="vihana-loader__logo" src="/images/vihana-loader-logo.jpg" srcset="/images/vihana-loader-logo-640.jpg 640w, /images/vihana-loader-logo.jpg 1080w" sizes="min(82vw, 540px)" alt="Vihana Dental Care, Designing Perfect Smile" width="1080" height="413" decoding="async" /><div class="vihana-loader__track" aria-hidden="true"></div></div><span class="vihana-loader__sr-only">Loading, please wait.</span></div>
+    <script>(function(){var l=document.getElementById("boot-loader");var show=location.pathname==="/";try{if(show){if(sessionStorage.getItem("vihana-intro-seen"))show=false;else sessionStorage.setItem("vihana-intro-seen","1")}}catch(e){}if(!show&&l)l.remove()})();</script>
     <!-- Static first-paint hero: the same cropped photo React renders in
          src/components/Hero.tsx, present in the HTML so the page's largest
          element paints with the document instead of waiting for the JS bundle
-         to download, parse and mount. It lives OUTSIDE #root and React never
-         re-renders or moves it (either would make Chrome report a second,
-         later LCP paint): Hero.tsx keeps it, lines it up with its own
-         transparent photo panel and removes it only when the hero unmounts. -->
+         to download, parse and mount. It lives OUTSIDE #root and is never moved
+         or re-rendered (either would make Chrome report a second, later LCP
+         paint). At z-index 0 it paints above the app's page background but
+         below Hero.tsx's own photo panel, which covers it once React mounts;
+         that copy starts below the header, so it is never larger and never
+         becomes a later LCP. Hero.tsx removes it when the hero unmounts. -->
     <div id="boot-hero" aria-hidden="true" style="position:absolute;top:97px;left:0;right:0;height:100vh;z-index:0;overflow:hidden;background:#020618;pointer-events:none"><picture><source media="(max-width: 1023px)" srcset="/images/hero-mobile.webp" type="image/webp" /><source media="(min-width: 1024px)" srcset="/images/hero-desktop.webp" type="image/webp" /><img src="/images/hero-desktop.jpg" alt="" fetchpriority="high" decoding="async" style="display:block;width:100%;height:100%;object-fit:cover" /></picture></div>
     <div id="root"></div>
     <!-- Readable fallback for visitors and crawlers without JavaScript. The

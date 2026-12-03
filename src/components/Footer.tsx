@@ -48,7 +48,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
                 />
               </div>
               <div>
-                <h3 className="text-lg font-extrabold text-white tracking-tight">VIHANA DENTAL CARE</h3>
+                <p className="text-lg font-extrabold text-white tracking-tight">VIHANA DENTAL CARE</p>
                 <p className="text-[10px] text-brand-400 font-mono font-semibold">COIMBATORE • TAMIL NADU</p>
               </div>
             </div>
@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
 
           {/* Col 2: Quick Links */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">Navigation</h4>
+            <h2 className="text-xs font-bold text-white uppercase tracking-wider">Navigation</h2>
             <ul className="space-y-2 text-xs">
               <li>
                 <a href="/" onClick={tabClick('home')} className="hover:text-brand-400 transition-colors">
@@ -111,7 +111,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
 
           {/* Col 3: Services */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">Core Treatments</h4>
+            <h2 className="text-xs font-bold text-white uppercase tracking-wider">Core Treatments</h2>
             <ul className="space-y-2 text-xs text-slate-400">
               {SERVICE_PAGES.map((p) => (
                 <li key={p.path}>
@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
 
           {/* Col 4: Contact & Hours */}
           <div className="space-y-3 text-xs">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">Contact & Location</h4>
+            <h2 className="text-xs font-bold text-white uppercase tracking-wider">Contact & Location</h2>
             <a
               href={CLINIC_INFO.googleMapsUrl}
               target="_blank"
