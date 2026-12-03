@@ -59,7 +59,12 @@ export interface ServicePageDef {
   specialistIds: string[];
   /** Existing gallery photos shown on the page. */
   photos: { src: string; alt: string; caption: string }[];
+  /** Extra explanatory sections rendered after the treatment detail. */
+  sections?: { heading: string; paragraphs: string[] }[];
 }
+
+/** Path of the dental tourism page; its FAQ and schema differ from a single treatment's. */
+export const DENTAL_TOURISM_PATH = '/dental-tourism-coimbatore';
 
 export const SERVICE_PAGES: ServicePageDef[] = [
   {
@@ -158,6 +163,45 @@ export const SERVICE_PAGES: ServicePageDef[] = [
     faqMatch: [],
     specialistIds: ['consultant-sandhiya'],
     photos: []
+  },
+  {
+    kind: 'service',
+    path: DENTAL_TOURISM_PATH,
+    serviceIds: ['dental-tourism'],
+    title: 'Dental Tourism in Coimbatore, India | Vihana Dental Care',
+    description:
+      'Travelling to Coimbatore for dental treatment? Start with an online consultation and a cost estimate, then get treated at Vihana Dental Care, Kalapatti, near Coimbatore airport.',
+    h1: 'Dental Tourism in Coimbatore, India',
+    eyebrow: 'Dental Tourism · Medical Travel',
+    navLabel: 'Dental Tourism',
+    shortName: 'dental tourism',
+    faqMatch: [],
+    specialistIds: ['doc-1'],
+    photos: [
+      { src: '/images/vihana_operatory_1784918541912.jpg', alt: 'Treatment room at Vihana Dental Care in Kalapatti, Coimbatore', caption: 'Treatment room at the clinic' }
+    ],
+    sections: [
+      {
+        heading: 'Planning dental treatment in Coimbatore from abroad or another city',
+        paragraphs: [
+          'Patients travel to Coimbatore from other Indian cities and from overseas for dental work such as implants, crowns, root canal treatment and clear aligners. At Vihana Dental Care, planning starts with an online video consultation: you describe the problem and share any recent X-rays, the team explains your options, and you receive a cost estimate before you book travel.',
+          'Treatment then takes place at our clinic in Kalapatti. Where the treatment allows, visits are planned around the dates you are in Coimbatore. Some treatments, such as dental implants, need healing time between stages, so the consultation also covers how many visits, and how many trips, your plan is likely to need.'
+        ]
+      },
+      {
+        heading: 'Dental care alongside medical travel to Coimbatore',
+        paragraphs: [
+          'Coimbatore is one of South India’s established destinations for medical travel, with patients coming to the city’s hospitals from across India and abroad. If you are already in Coimbatore for medical treatment, or accompanying a family member, you can plan dental treatment during the same stay instead of making a separate trip.',
+          'Tell us about any ongoing medical treatment, medicines or planned surgery when you consult, so dental work can be timed safely around it.'
+        ]
+      },
+      {
+        heading: 'Getting to the clinic',
+        paragraphs: [
+          `Vihana Dental Care is in Kalapatti, about 7 km from Coimbatore International Airport (CJB), at ${addressText()}. ${hoursText()}.`
+        ]
+      }
+    ]
   }
 ];
 
@@ -288,7 +332,34 @@ export function buildServiceFaqs(def: ServicePageDef, data: PageData): { questio
     }
   }
 
-  if (primary && services.length === 1) {
+  if (def.path === DENTAL_TOURISM_PATH) {
+    // Built from the dental tourism service and the rest of the live catalog,
+    // so the answers never quote a treatment or price the site doesn't list.
+    const treatments = data.services.filter((s) => !['dental-tourism', 'family-dentistry'].includes(s.id));
+    if (primary) {
+      out.push({
+        question: 'Can I consult Vihana Dental Care before travelling to Coimbatore?',
+        answer: `Yes. ${fixCopy(primary.fullDescription)}`
+      });
+    }
+    if (treatments.length > 0) {
+      out.push({
+        question: 'Which treatments can I plan as a visiting patient, and what do they cost?',
+        answer: `Treatments and listed price ranges at Vihana Dental Care include: ${treatments
+          .map((s) => `${fixCopy(s.title)} (${s.priceRange})`)
+          .join('; ')}. Your own cost estimate is shared after the consultation.`
+      });
+    }
+    out.push({
+      question: 'How far is the clinic from Coimbatore airport?',
+      answer: `Vihana Dental Care is in Kalapatti, about 7 km from Coimbatore International Airport (CJB). The address is ${addressText()}.`
+    });
+    out.push({
+      question: 'I am in Coimbatore for medical treatment. Can I have dental work during the same trip?',
+      answer:
+        'Often, yes. Tell the team about your ongoing medical treatment, medicines and any planned surgery during the consultation, so your dental treatment can be planned and timed safely around it.'
+    });
+  } else if (primary && services.length === 1) {
     if (primary.procedures.length > 0) {
       out.push({
         question: `What does ${def.shortName} involve at Vihana Dental Care?`,
@@ -345,7 +416,7 @@ export function localBusinessJsonLd() {
     '@id': CLINIC_ID,
     name: CLINIC_INFO.name,
     description:
-      'Dental clinic in Kalapatti, Coimbatore offering implants, Invisalign & clear aligners, root canal treatment, braces, cosmetic dentistry and pediatric dental care.',
+      'Dental clinic in Kalapatti, Coimbatore offering implants, Invisalign & clear aligners, root canal treatment, braces, cosmetic dentistry, pediatric dental care and dental tourism planning for visiting patients.',
     image: DEFAULT_OG_IMAGE,
     logo: `${SITE_URL}/images/vihana_dental_logo_1784918513788.jpg`,
     url: `${SITE_URL}/`,
@@ -361,7 +432,30 @@ export function localBusinessJsonLd() {
     geo: { '@type': 'GeoCoordinates', latitude: CLINIC_INFO.location.lat, longitude: CLINIC_INFO.location.lng },
     openingHoursSpecification: openingHoursSpec(),
     hasMap: CLINIC_INFO.googleMapsUrl,
-    sameAs: [CLINIC_INFO.googleBusinessUrl, CLINIC_INFO.instagramUrl]
+    sameAs: [CLINIC_INFO.googleBusinessUrl, CLINIC_INFO.instagramUrl],
+    // One entry per dedicated treatment page, so search engines can tie each
+    // page to the clinic entity.
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Dental treatments at Vihana Dental Care',
+      itemListElement: SERVICE_PAGES.map((p) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: p.navLabel, url: `${SITE_URL}${p.path}` }
+      }))
+    }
+  };
+}
+
+/** Site-level entity for the home page. */
+export function websiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE_URL}/#website`,
+    name: CLINIC_INFO.name,
+    url: `${SITE_URL}/`,
+    inLanguage: 'en-IN',
+    publisher: { '@id': CLINIC_ID }
   };
 }
 
@@ -436,6 +530,14 @@ export function buildPageMeta(page: ResolvedPage, data: PageData): PageMeta {
             url: pageUrl,
             provider: clinicRef(),
             areaServed: { '@type': 'City', name: 'Coimbatore' },
+            ...(def.path === DENTAL_TOURISM_PATH
+              ? {
+                  audience: {
+                    '@type': 'PeopleAudience',
+                    audienceType: 'Patients travelling to Coimbatore for dental treatment from other cities and countries'
+                  }
+                }
+              : {}),
             ...(offerFor(first) ? { offers: offerFor(first) } : {})
           }
         : {

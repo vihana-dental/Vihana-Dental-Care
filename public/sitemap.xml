@@ -36,6 +36,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://vihanadental.in/dental-tourism-coimbatore</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://vihanadental.in/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

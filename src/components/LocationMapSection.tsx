@@ -1,7 +1,7 @@
 import React from 'react';
 import { APIProvider, Map, AdvancedMarker, Pin } from '@vis.gl/react-google-maps';
 import { CLINIC_INFO, clinicWhatsAppHref, clinicTelHref } from '../data/clinicData';
-import { MapPin, Phone, Clock, ExternalLink, Navigation, Sparkles, MessageCircle, Mail } from 'lucide-react';
+import { MapPin, Phone, Clock, ExternalLink, Navigation, MessageCircle, Mail } from 'lucide-react';
 
 // This section used to hold a local copy of the clinic's WhatsApp number,
 // because CLINIC_INFO.whatsapp then held the booking bot's number. That's
@@ -33,11 +33,8 @@ export const LocationMapSection: React.FC = () => {
           <div className="lg:col-span-5 bg-slate-950 p-8 rounded-3xl border border-slate-800 space-y-6 flex flex-col justify-between">
             <div className="space-y-6">
               <div className="space-y-1">
-                <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-                  <span>{CLINIC_INFO.name}</span>
-                  <Sparkles className="w-4 h-4 text-amber-400" />
-                </h3>
-                <p className="text-xs text-brand-400 font-medium">Coimbatore Multispecialty Center</p>
+                <h3 className="text-2xl font-bold text-white">{CLINIC_INFO.name}</h3>
+                <p className="text-xs text-brand-400 font-medium">Kalapatti, Coimbatore</p>
               </div>
 
               <div className="space-y-4 text-xs sm:text-sm text-slate-300">
@@ -165,7 +162,7 @@ export const LocationMapSection: React.FC = () => {
                 {/* Top Badge Overlay */}
                 <div className="absolute top-4 left-4 bg-slate-900/90 text-white p-3 rounded-2xl border border-slate-700/80 shadow-xl backdrop-blur-md max-w-xs pointer-events-none hidden sm:block">
                   <div className="flex items-center gap-2">
-                    <div className="w-2.5 h-2.5 rounded-full bg-brand-600 animate-ping" />
+                    <div className="w-2.5 h-2.5 rounded-full bg-brand-600" />
                     <span className="text-xs font-bold text-brand-500">Vihana Dental Care</span>
                   </div>
                   <p className="text-[11px] text-slate-300 mt-1 font-medium">

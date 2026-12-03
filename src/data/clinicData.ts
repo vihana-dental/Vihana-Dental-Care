@@ -227,14 +227,14 @@ export const SERVICES: DentalService[] = [
     title: "Dental Implants & Full Mouth Rehab",
     category: "Implants",
     shortDescription: "Permanent Swiss titanium tooth replacement with computer-guided keyhole placement.",
-    fullDescription: "Our computer-guided dental implant procedures restore lost teeth with natural aesthetics, 100% biting efficiency, and lifetime stability. Using top Swiss titanium implants and 3D CBCT bone scans.",
+    fullDescription: "Our computer-guided dental implant procedures restore lost teeth with a natural look and a strong, stable bite. Using top Swiss titanium implants and 3D CBCT bone scans.",
     image: implantsServiceImg,
     durationMinutes: 45,
     priceRange: "₹22,000 - ₹45,000 per implant",
     benefits: [
       "Looks and functions like natural teeth",
       "Prevents jawbone loss and sagging",
-      "Painless keyhole surgery with rapid recovery",
+      "Minimally invasive keyhole surgery",
       "Lifetime warranty on implant posts"
     ],
     procedures: [
@@ -250,13 +250,13 @@ export const SERVICES: DentalService[] = [
     title: "Invisalign & Clear Aligners",
     category: "Orthodontics",
     shortDescription: "Invisible, removable braces for teenagers & adults with 3D digital smile simulation.",
-    fullDescription: "Straighten your teeth seamlessly without metallic wires. Custom 3D aligner trays designed with iTero digital scanner allow you to see your transformed smile before starting treatment.",
+    fullDescription: "Straighten your teeth without metal wires. Custom 3D aligner trays designed with iTero digital scanner allow you to see your transformed smile before starting treatment.",
     image: invisalignServiceImg,
     durationMinutes: 30,
     priceRange: "₹45,000 - ₹1,50,000",
     benefits: [
-      "100% Nearly invisible tray design",
-      "Removable for effortless eating and brushing",
+      "Nearly invisible trays",
+      "Removable for eating and brushing",
       "Shorter treatment duration than metal braces",
       "Custom 3D simulation preview"
     ],
@@ -272,13 +272,13 @@ export const SERVICES: DentalService[] = [
     id: "laser-root-canal",
     title: "Laser & Microscopic Root Canal",
     category: "General",
-    shortDescription: "Single-sitting painless root canal treatment guided by dental microscope and laser sterilisation.",
-    fullDescription: "Save infected or severely painful teeth in a single comfortable 45-minute session. Microscopic endodontics ensures complete removal of bacteria with zero pain.",
+    shortDescription: "Single-sitting root canal treatment guided by dental microscope and laser sterilisation.",
+    fullDescription: "Save infected or severely painful teeth in a single comfortable 45-minute session. Microscopic endodontics ensures thorough removal of bacteria while keeping you comfortable.",
     image: rootCanalServiceImg,
     durationMinutes: 45,
     priceRange: "₹4,500 - ₹8,500 per tooth",
     benefits: [
-      "100% Painless single-sitting procedure",
+      "Single-sitting procedure under local anaesthesia",
       "Dental microscope precision for narrow canals",
       "Diode laser bio-sterilisation prevents re-infection",
       "Preserves original natural tooth structure"
@@ -296,12 +296,12 @@ export const SERVICES: DentalService[] = [
     title: "Cosmetic Dentistry & Smile Makeover",
     category: "Cosmetic",
     shortDescription: "Porcelain veneers, teeth whitening, composite bonding, and digital smile design.",
-    fullDescription: "Transform chipped, discolored, or gapped teeth into a confident celebrity smile. Customized facial proportions analysis ensures natural shade and shape.",
+    fullDescription: "Transform chipped, discolored, or gapped teeth into a natural, confident smile. Customized facial proportions analysis ensures natural shade and shape.",
     image: cosmeticSmileServiceImg,
     durationMinutes: 60,
     priceRange: "₹8,000 - ₹35,000",
     benefits: [
-      "Immediate visual transformation in 2 visits",
+      "Visible results in 2 visits",
       "Stain-resistant ultra-thin porcelain veneers",
       "Harmonizes teeth with facial symmetry",
       "Long-lasting bright aesthetic enhancement"
@@ -318,8 +318,8 @@ export const SERVICES: DentalService[] = [
     id: "teeth-whitening",
     title: "Advanced Laser Teeth Whitening",
     category: "Cosmetic",
-    shortDescription: "Painless 45-minute laser bleaching for 8-shade brighter teeth without tooth sensitivity.",
-    fullDescription: "Remove deep tea, coffee, smoking, and age-related stains safely under expert supervision. Includes desensitizing shield for zero post-op sensitivity.",
+    shortDescription: "45-minute in-clinic laser whitening for visibly brighter teeth.",
+    fullDescription: "Remove deep tea, coffee, smoking, and age-related stains safely under expert supervision. Includes a desensitising shield to reduce sensitivity afterwards.",
     image: teethWhiteningServiceImg,
     durationMinutes: 45,
     priceRange: "₹6,000 - ₹12,000",
@@ -342,12 +342,12 @@ export const SERVICES: DentalService[] = [
     title: "Pediatric & Kids Dental Care",
     category: "Pediatric",
     shortDescription: "Gentle, anxiety-free dental care for infants, children, and teens in a playful environment.",
-    fullDescription: "Our specialized child specialists ensure positive dental experiences. From cavity prevention sealants to painless filling and habit correction appliances.",
+    fullDescription: "Calm, positive visits for children, from cavity-prevention sealants to gentle fillings and habit-correction appliances.",
     image: pediatricServiceImg,
     durationMinutes: 30,
     priceRange: "₹1,200 - ₹4,500",
     benefits: [
-      "Kid-friendly painless techniques",
+      "Kid-friendly, gentle techniques",
       "Pit & fissure sealants for cavity prevention",
       "Habit breaking appliances (Thumb sucking/Tongue thrusting)",
       "Interactive oral hygiene education"
@@ -362,17 +362,17 @@ export const SERVICES: DentalService[] = [
   },
   {
     id: "wisdom-tooth-surgery",
-    title: "Painless Wisdom Tooth Extraction",
+    title: "Wisdom Tooth Extraction",
     category: "Surgical",
     shortDescription: "Keyhole soft-tissue surgery for impacted wisdom teeth with quick healing PRF therapy.",
-    fullDescription: "Expert surgical removal of painful, impacted or misaligned wisdom teeth under local anesthesia with platelet-rich fibrin (PRF) for rapid pain-free healing.",
+    fullDescription: "Expert surgical removal of painful, impacted or misaligned wisdom teeth under local anesthesia with platelet-rich fibrin (PRF) for faster healing.",
     image: wisdomToothServiceImg,
     durationMinutes: 45,
     priceRange: "₹3,500 - ₹8,000 per tooth",
     benefits: [
-      "Zero discomfort painless anesthesia",
+      "Local anaesthesia for a comfortable procedure",
       "Preserves adjacent molar roots",
-      "PRF growth factor therapy for 2x faster recovery",
+      "PRF growth factor therapy for faster recovery",
       "Dedicated post-op WhatsApp monitoring"
     ],
     procedures: [
@@ -393,10 +393,10 @@ export const SERVICES: DentalService[] = [
     durationMinutes: 30,
     priceRange: "₹7,500 - ₹18,000 per crown",
     benefits: [
-      "100% Metal-free, hyper-allergenic design",
+      "Metal-free, hypoallergenic material",
       "15-year warranty card with serial tracking",
       "Extreme durability against heavy chewing",
-      "Seamless match with adjacent natural shade"
+      "Matched to the shade of your natural teeth"
     ],
     procedures: [
       "Digital Intraoral Scanner Prep",
@@ -659,7 +659,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Root Canal with Cap - Before & After Transformation",
     category: "smiles",
     imageUrl: rootCanalCapTransformation,
-    caption: "Full restoration of a fractured front tooth with painless root canal therapy and a high-translucency ceramic crown cap."
+    caption: "Full restoration of a fractured front tooth with root canal therapy and a high-translucency ceramic crown cap."
   },
   {
     id: "g-p1",
@@ -708,7 +708,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Preventive Dental Care & Hygiene Awareness",
     category: "posters",
     imageUrl: preventiveHygienePoster,
-    caption: "Preventive checkups, painless dental scaling, and fluoride treatments to protect your smile."
+    caption: "Preventive checkups, gentle dental scaling, and fluoride treatments to protect your smile."
   },
   {
     id: "g-p8",
@@ -723,7 +723,6 @@ export const REVIEWS: Review[] = [
   {
     id: "r1",
     authorName: "THALA VISHNU",
-    authorPhoto: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=150",
     rating: 5,
     relativeTimeDescription: "1 week ago",
     text: "Super service..drs and staff are too good...!!!",
@@ -734,7 +733,6 @@ export const REVIEWS: Review[] = [
   {
     id: "r2",
     authorName: "dr silambu",
-    authorPhoto: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&q=80&w=150",
     rating: 5,
     relativeTimeDescription: "2 weeks ago",
     text: "Nice experience and good treatment approach and explanation",
@@ -745,7 +743,6 @@ export const REVIEWS: Review[] = [
   {
     id: "r3",
     authorName: "Karthika Ramamoorthy",
-    authorPhoto: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150",
     rating: 5,
     relativeTimeDescription: "1 month ago",
     text: "Good service and friendly doctor",
@@ -756,7 +753,6 @@ export const REVIEWS: Review[] = [
   {
     id: "r4",
     authorName: "Senthil Kumar",
-    authorPhoto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150",
     rating: 5,
     relativeTimeDescription: "2 months ago",
     text: "Extremely satisfied with my dental treatment at Vihana Dental Care in Kalapatti! Dr. vihana explained the whole process clearly. Painless procedure and super clean clinic.",

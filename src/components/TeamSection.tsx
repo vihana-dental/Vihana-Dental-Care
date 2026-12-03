@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { DOCTORS as STATIC_DOCTORS, CONSULTANT_DOCTORS as STATIC_CONSULTANTS } from '../data/clinicData';
 import { Doctor, ConsultantDoctor } from '../types';
-import { UserCheck, Stethoscope, Sparkles } from 'lucide-react';
+import { UserCheck, Stethoscope } from 'lucide-react';
 import { imgDims } from '../seo/imageSizes';
 
 // Uniform credentials block shared by the lead-doctor card and every
@@ -74,7 +74,6 @@ export const TeamSection: React.FC = () => {
           transition={springTransition}
         >
           <div className="inline-flex items-center gap-1.5 bg-brand-700/10 text-brand-950 text-xs font-bold px-4 py-1.5 rounded-full border border-brand-700/20">
-            <Sparkles className="w-3.5 h-3.5 text-brand-800" />
             <span>Meet Our Team</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight font-sans">
@@ -98,7 +97,7 @@ export const TeamSection: React.FC = () => {
               Lead Doctor & Specialist
             </h3>
             <p className="text-slate-600 text-sm sm:text-base font-normal">
-              Experienced, board-certified care dedicated to your family's oral health in Kalapatti, Coimbatore.
+              MDS-qualified specialists treating families in Kalapatti, Coimbatore.
             </p>
           </motion.div>
 

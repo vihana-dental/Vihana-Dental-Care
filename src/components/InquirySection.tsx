@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Clock, Sparkles, MessageCircle, AlertTriangle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, Clock, MessageCircle, AlertTriangle } from 'lucide-react';
 import { CLINIC_INFO, SERVICES, clinicWhatsAppHref, clinicTelHref } from '../data/clinicData';
 import { trackEvent } from '../lib/tracking';
 
@@ -157,7 +157,7 @@ export const InquirySection: React.FC = () => {
 
             <div className="p-4 bg-slate-800/80 rounded-2xl border border-slate-700/80 text-xs text-slate-300 space-y-1">
               <p className="font-bold text-brand-500 flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5" /> Emergency Care Helpline
+                <Phone className="w-3.5 h-3.5" /> Emergency Care Helpline
               </p>
               <p>
                 For urgent dental trauma or toothache emergencies, call{' '}

@@ -6,7 +6,6 @@ import { STATIC_FAQS } from '../data/staticFaqs';
 import { fixCopy, servicePagePath } from '../seo/site';
 import { imgDims } from '../seo/imageSizes';
 import {
-  Sparkles,
   CheckCircle2,
   Clock,
   Calendar,
@@ -117,14 +116,13 @@ export const ServicesView: React.FC<ServicesViewProps> = ({ onSelectServiceToBoo
           transition={{ type: "spring", stiffness: 100, damping: 20 }}
         >
           <div className="inline-flex items-center gap-1.5 bg-brand-700/10 text-brand-950 text-xs font-bold px-4 py-1.5 rounded-full border border-brand-700/20 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-brand-800" />
-            <span>Multispecialty Clinical Portfolio</span>
+            <span>Our Services</span>
           </div>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight font-sans">
             Specialized Dental Services in Kalapatti.
           </h2>
           <p className="text-slate-600 text-base sm:text-lg leading-relaxed">
-            From computer-guided implants to 3D clear aligners and painless laser endodontics, explore our complete treatment spectrum at Kalapatti's premier dental center.
+            Computer-guided implants, clear aligners, laser root canals and everyday family dentistry, all at our clinic in Kalapatti.
           </p>
         </motion.div>
 

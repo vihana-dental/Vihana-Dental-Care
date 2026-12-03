@@ -1,7 +1,7 @@
 import React from 'react';
 
 export const Breadcrumb: React.FC<{ items: { name: string; href?: string }[] }> = ({ items }) => (
-  <nav aria-label="Breadcrumb" className="text-xs text-slate-500">
+  <nav aria-label="Breadcrumb" className="text-xs text-slate-600">
     <ol className="flex flex-wrap items-center gap-1.5">
       {items.map((it, i) => (
         <li key={it.name} className="flex items-center gap-1.5">

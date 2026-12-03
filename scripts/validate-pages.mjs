@@ -10,7 +10,8 @@ const base = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '');
 const extra = process.argv.slice(3);
 const paths = [
   '/', '/invisalign-coimbatore', '/dental-implants-coimbatore', '/root-canal-treatment-coimbatore',
-  '/braces-coimbatore', '/teeth-whitening-coimbatore', '/kids-dentist-coimbatore', '/blog', '/contact', ...extra
+  '/braces-coimbatore', '/teeth-whitening-coimbatore', '/kids-dentist-coimbatore', '/dental-tourism-coimbatore',
+  '/blog', '/contact', ...extra
 ];
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#x27;|&#39;/g, "'");
 let failures = 0;
@@ -33,9 +34,12 @@ for (const p of paths) {
   if (noJs.length < 400) fail(p, `only ${noJs.length} chars of text without JS`);
   if (/href="tel:[^"]*\s[^"]*"/.test(html)) fail(p, 'tel: link contains a space');
   if (/aggregateRating|"review"/.test(ld.join(''))) fail(p, 'rating/review markup present');
+  // A block may hold one entity or a top-level array of them.
+  const entities = [];
   for (const raw of ld) {
-    let obj;
-    try { obj = JSON.parse(raw); } catch (e) { fail(p, `JSON-LD does not parse: ${e.message}`); continue; }
+    try { entities.push(...[].concat(JSON.parse(raw))); } catch (e) { fail(p, `JSON-LD does not parse: ${e.message}`); }
+  }
+  for (const obj of entities) {
     const types = [].concat(obj['@type']);
     if (!obj['@context']) fail(p, 'JSON-LD missing @context');
     if (types.includes('FAQPage')) {
@@ -47,7 +51,7 @@ for (const p of paths) {
       if (!obj.sameAs.includes('https://www.instagram.com/vihanadental/')) fail(p, 'instagram');
     }
   }
-  console.log(`    JSON-LD: ${ld.map((r) => [].concat(JSON.parse(r)['@type']).join('/')).join(', ') || 'none'}`);
+  console.log(`    JSON-LD: ${entities.map((e) => [].concat(e['@type']).join('/')).join(', ') || 'none'}`);
 }
 
 const sm = await (await fetch(base + '/sitemap.xml')).text();

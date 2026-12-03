@@ -82,11 +82,12 @@ export const InitialLoader: React.FC<InitialLoaderProps> = ({ onComplete }) => {
         <img
           className="vihana-loader__logo"
           src="/images/vihana-loader-logo.jpg"
+          srcSet="/images/vihana-loader-logo-640.jpg 640w, /images/vihana-loader-logo.jpg 1080w"
+          sizes="min(82vw, 540px)"
           alt="Vihana Dental Care — Designing Perfect Smile"
           width={1080}
           height={413}
           decoding="async"
-          fetchPriority="high"
         />
         <div className="vihana-loader__track" aria-hidden="true" />
       </div>

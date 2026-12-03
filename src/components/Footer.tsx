@@ -54,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab }) => {
             </div>
 
             <p className="text-xs text-slate-400 leading-relaxed">
-              Vihana Dental Care is Coimbatore's premier multispecialty center specializing in computer-guided implants, 3D Invisalign aligners, and laser root canal therapy.
+              Vihana Dental Care is a dental clinic in Kalapatti, Coimbatore, offering computer-guided implants, Invisalign aligners and laser root canal treatment.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-2">

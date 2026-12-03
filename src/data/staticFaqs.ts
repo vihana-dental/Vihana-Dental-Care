@@ -7,12 +7,12 @@ export const STATIC_FAQS: FAQ[] = [
   {
     id: 'static-1', order: 1,
     question: 'Do you offer painless root canals in Kalapatti?',
-    answer: 'Yes, Vihana Dental Care provides 100% painless root canals in Kalapatti using computer-controlled local anesthesia and advanced microscopic laser technology to ensure complete patient comfort.'
+    answer: 'Yes. Root canals at Vihana Dental Care in Kalapatti use computer-controlled local anaesthesia and microscope-guided laser treatment to keep the procedure as comfortable as possible.'
   },
   {
     id: 'static-2', order: 2,
     question: 'What is the cost of dental implants in Coimbatore?',
-    answer: 'The cost of computer-guided dental implants at Vihana Dental Care ranges from ₹22,000 to ₹45,000 per implant, utilizing premium titanium posts for lifetime durability.'
+    answer: 'The cost of computer-guided dental implants at Vihana Dental Care ranges from ₹22,000 to ₹45,000 per implant, using titanium implant posts.'
   },
   {
     id: 'static-3', order: 3,
@@ -22,7 +22,7 @@ export const STATIC_FAQS: FAQ[] = [
   {
     id: 'static-4', order: 4,
     question: 'Is teeth whitening safe for enamel?',
-    answer: 'Absolutely. Our advanced laser teeth whitening procedure is completely safe for enamel. It removes deep stains without causing structural damage or long-term sensitivity.'
+    answer: 'Yes. Professional laser whitening is safe for enamel when done in the clinic. It lifts deep stains without damaging the tooth; some patients feel mild, temporary sensitivity afterwards.'
   },
   {
     id: 'static-5', order: 5,

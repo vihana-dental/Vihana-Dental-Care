@@ -18,7 +18,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({ onGoHome }) => {
         transition={{ type: 'spring', stiffness: 100, damping: 20 }}
         className="max-w-lg w-full text-center space-y-6"
       >
-        <p className="text-8xl sm:text-9xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-brand-900 via-brand-accent to-brand-800">
+        <p className="text-8xl sm:text-9xl font-extrabold tracking-tight text-brand-800">
           404
         </p>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">

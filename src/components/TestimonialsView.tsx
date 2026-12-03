@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { REVIEWS as STATIC_REVIEWS, CLINIC_INFO } from '../data/clinicData';
 import { Review } from '../types';
-import { Star, CheckCircle, MessageSquarePlus, ExternalLink, Sparkles, Loader2 } from 'lucide-react';
+import { Star, CheckCircle, MessageSquarePlus, ExternalLink, Loader2 } from 'lucide-react';
 
 const GOOGLE_REVIEW_CTA_URL = 'https://share.google/eyQfANWUHPdxfLIqt';
 
@@ -75,7 +75,7 @@ export const TestimonialsView: React.FC = () => {
             What Our Patients Say
           </h2>
           <p className="text-slate-600 text-base leading-relaxed">
-            Real feedback from verified patients who experienced gentle, world-class dental care at Vihana Dental Care in Coimbatore.
+            Reviews left by our patients on Google.
           </p>
         </motion.div>
 
@@ -99,7 +99,7 @@ export const TestimonialsView: React.FC = () => {
             <div className="border-l border-slate-200 pl-6 space-y-1 text-xs sm:text-sm text-slate-600">
               <p className="font-semibold text-slate-900">Based on {totalReviews}+ Google Business Reviews</p>
               <p className="flex items-center gap-1 text-emerald-700 font-medium">
-                <CheckCircle className="w-4 h-4 text-emerald-600" /> Verified Coimbatore Dental Practice
+                <CheckCircle className="w-4 h-4 text-emerald-600" /> From our Google Business Profile
               </p>
             </div>
           </div>
@@ -152,14 +152,25 @@ export const TestimonialsView: React.FC = () => {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <img loading="lazy" decoding="async"
-                      src={review.authorPhoto || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&q=80&w=100"}
-                      alt={review.authorName}
-                      width={40}
-                      height={40}
-                      className="w-10 h-10 rounded-full object-cover border border-slate-200"
-                      referrerPolicy="no-referrer"
-                    />
+                    {/* No stock-photo stand-in: a reviewer without a Google
+                        photo gets their initial instead. */}
+                    {review.authorPhoto ? (
+                      <img loading="lazy" decoding="async"
+                        src={review.authorPhoto}
+                        alt={review.authorName}
+                        width={40}
+                        height={40}
+                        className="w-10 h-10 rounded-full object-cover border border-slate-200"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="w-10 h-10 rounded-full bg-brand-100 text-brand-800 border border-brand-200 flex items-center justify-center font-bold text-sm"
+                      >
+                        {review.authorName?.trim().charAt(0).toUpperCase() || '?'}
+                      </span>
+                    )}
                     <div>
                       <h3 className="font-extrabold text-slate-900 text-sm flex items-center gap-1">
                         <span>{review.authorName}</span>
@@ -188,8 +199,7 @@ export const TestimonialsView: React.FC = () => {
               {/* Clinic Response */}
               {review.clinicReply && (
                 <div className="bg-brand-200/80 p-3.5 rounded-xl border border-brand-300 text-xs space-y-1 mt-2">
-                  <p className="font-bold text-brand-950 flex items-center gap-1">
-                    <Sparkles className="w-3.5 h-3.5 text-brand-800" />
+                  <p className="font-bold text-brand-950">
                     <span>Response from Vihana Dental Care:</span>
                   </p>
                   <p className="text-slate-700 leading-relaxed">{review.clinicReply}</p>

@@ -170,6 +170,24 @@ export const ServiceLanding: React.FC<{ def: ServicePageDef; data: PageData }> =
         </section>
       ))}
 
+      {/* Extra explanatory sections (e.g. planning a trip, getting here) */}
+      {def.sections && def.sections.length > 0 && (
+        <section className="py-12 bg-white border-t border-slate-200/70">
+          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-10">
+            <div className="lg:col-span-2 space-y-10">
+              {def.sections.map((s) => (
+                <div key={s.heading} className="space-y-3">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{s.heading}</h2>
+                  {s.paragraphs.map((para, i) => (
+                    <p key={i} className="text-slate-600 leading-relaxed">{para}</p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Photos from the clinic */}
       {def.photos.length > 0 && (
         <section className="py-12 bg-[#F5F5F7] border-t border-slate-200/70">
