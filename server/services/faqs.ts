@@ -45,7 +45,7 @@ const STATIC_FAQS: FAQInput[] = [
   {
     order: 1,
     question: 'Do you offer painless root canals in Kalapatti?',
-    answer: 'Yes, Vihana Dental Care provides 100% painless root canals in Kalapatti using computer-controlled local anesthesia and advanced microscopic laser technology to ensure complete patient comfort.'
+    answer: 'Yes. Root canal treatment at Vihana Dental Care is done under local anaesthesia, with a dental microscope and laser sterilisation, so you should not feel pain during the procedure. Mild soreness can follow for a few days, and your dentist will explain what to expect for your tooth.'
   },
   {
     order: 2,

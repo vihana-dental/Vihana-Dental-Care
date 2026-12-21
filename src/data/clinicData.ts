@@ -272,13 +272,13 @@ export const SERVICES: DentalService[] = [
     id: "laser-root-canal",
     title: "Laser & Microscopic Root Canal",
     category: "General",
-    shortDescription: "Single-sitting root canal treatment guided by dental microscope and laser sterilisation.",
+    shortDescription: "Root canal treatment guided by a dental microscope and laser sterilisation, done under local anaesthesia.",
     fullDescription: "Save infected or severely painful teeth in a single comfortable 45-minute session. Microscopic endodontics ensures thorough removal of bacteria while keeping you comfortable.",
     image: rootCanalServiceImg,
     durationMinutes: 45,
     priceRange: "₹4,500 - ₹8,500 per tooth",
     benefits: [
-      "Single-sitting procedure under local anaesthesia",
+      "Many cases can be completed in one visit, depending on the tooth",
       "Dental microscope precision for narrow canals",
       "Diode laser bio-sterilisation prevents re-infection",
       "Preserves original natural tooth structure"
