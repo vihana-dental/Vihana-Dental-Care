@@ -432,6 +432,15 @@ export function localBusinessJsonLd() {
     geo: { '@type': 'GeoCoordinates', latitude: CLINIC_INFO.location.lat, longitude: CLINIC_INFO.location.lng },
     openingHoursSpecification: openingHoursSpec(),
     hasMap: CLINIC_INFO.googleMapsUrl,
+    medicalSpecialty: 'Dentistry',
+    areaServed: ['Kalapatti', 'Saravanampatti', 'Peelamedu', 'Nehru Nagar', 'Coimbatore'].map((name) => ({
+      '@type': 'Place',
+      name: name === 'Coimbatore' ? 'Coimbatore, Tamil Nadu' : `${name}, Coimbatore`
+    })),
+    contactPoint: [
+      { '@type': 'ContactPoint', contactType: 'appointments', telephone: '+919894317823', areaServed: 'IN' },
+      { '@type': 'ContactPoint', contactType: 'WhatsApp enquiries', telephone: '+918668082140', areaServed: 'IN' }
+    ],
     sameAs: [CLINIC_INFO.googleBusinessUrl, CLINIC_INFO.instagramUrl],
     // One entry per dedicated treatment page, so search engines can tie each
     // page to the clinic entity.

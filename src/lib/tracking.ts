@@ -6,6 +6,8 @@
  *   phone_click     any tel: link
  *   whatsapp_click  any wa.me link (the number is read from the link, never set here)
  *   form_submit     the contact form (fired from InquirySection)
+ *   generate_lead   fired alongside phone/WhatsApp clicks (GA4's standard lead event;
+ *                   mark it as a key event in GA4 Admin > Events)
  *
  * Google Ads conversions (queued on click, before the browser follows the link):
  *   Phone click      every tel: link
@@ -50,9 +52,11 @@ export function initClickTracking(): void {
       if (/^tel:/i.test(href)) {
         trackEvent('phone_click', { link_url: href, link_text: (link.textContent || '').trim().slice(0, 80), page_path: location.pathname });
         trackAdsConversion(ADS_PHONE_CLICK);
+        trackEvent('generate_lead', { method: 'phone', page_path: location.pathname });
       } else if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) {
         trackEvent('whatsapp_click', { link_url: href, link_text: (link.textContent || '').trim().slice(0, 80), page_path: location.pathname });
         trackAdsConversion(ADS_WHATSAPP_CLICK);
+        trackEvent('generate_lead', { method: 'whatsapp', page_path: location.pathname });
         // Existing "Book appointment" conversion, kept as it was.
         const label = `${link.textContent || ''} ${link.getAttribute('aria-label') || ''}`;
         if (/book|appointment/i.test(label)) {
