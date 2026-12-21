@@ -6,5 +6,62 @@ Allow: /
 Disallow: /doctor-admin
 Disallow: /api/
 
+
+# AI answer engines and search crawlers are explicitly welcome
+User-agent: GPTBot
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /doctor-admin
+Disallow: /api/
+
 # Sitemap
 Sitemap: https://vihanadental.in/sitemap.xml

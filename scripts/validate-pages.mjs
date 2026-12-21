@@ -9,7 +9,7 @@
 const base = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '');
 const extra = process.argv.slice(3);
 const paths = [
-  '/', '/invisalign-coimbatore', '/dental-implants-coimbatore', '/root-canal-treatment-coimbatore',
+  '/', '/orthodontist-coimbatore', '/invisalign-coimbatore', '/dental-implants-coimbatore', '/root-canal-treatment-coimbatore',
   '/braces-coimbatore', '/teeth-whitening-coimbatore', '/kids-dentist-coimbatore', '/dental-tourism-coimbatore',
   '/blog', '/contact', ...extra
 ];

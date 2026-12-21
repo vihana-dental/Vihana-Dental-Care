@@ -49,7 +49,7 @@ const FullPageFallback: React.FC = () => (
 );
 
 const TAB_TITLES: Record<string, string> = {
-  home: 'Dentist in Kalapatti, Coimbatore | Vihana Dental Care',
+  home: 'Orthodontist & Dentist in Kalapatti, Coimbatore | Vihana Dental Care',
   about: 'About Us | Vihana Dental Care, Kalapatti',
   services: 'Dental Services & Pricing | Vihana Dental Care',
   team: 'Our Team | Vihana Dental Care',

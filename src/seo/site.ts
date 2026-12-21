@@ -59,6 +59,9 @@ export interface ServicePageDef {
   specialistIds: string[];
   /** Existing gallery photos shown on the page. */
   photos: { src: string; alt: string; caption: string }[];
+  /** Overrides for pages that cover several catalog services (schema.org name / serviceType). */
+  schemaName?: string;
+  schemaServiceType?: string;
   /** Extra explanatory sections rendered after the treatment detail. */
   sections?: { heading: string; paragraphs: string[] }[];
 }
@@ -69,9 +72,57 @@ export const DENTAL_TOURISM_PATH = '/dental-tourism-coimbatore';
 export const SERVICE_PAGES: ServicePageDef[] = [
   {
     kind: 'service',
+    path: '/orthodontist-coimbatore',
+    serviceIds: ['invisalign-aligners', 'damon-braces', 'ceramic-braces', 'metal-braces', 'normal-braces'],
+    title: 'Orthodontist in Coimbatore (Kalapatti) | Braces & Invisalign | Vihana Dental Care',
+    description:
+      'Specialist orthodontist in Kalapatti, Coimbatore: Dr. N. Sanchana, MDS (Orthodontics & Dentofacial Orthopedics). Invisalign, clear aligners, metal, ceramic and Damon braces for children, teens and adults.',
+    h1: 'Orthodontist in Coimbatore (Kalapatti): Braces & Clear Aligners',
+    eyebrow: 'Orthodontics · Braces · Clear Aligners',
+    navLabel: 'Orthodontist & Orthodontic Treatment',
+    shortName: 'orthodontic treatment',
+    schemaName: 'Orthodontic treatment (braces and clear aligners)',
+    schemaServiceType: 'Orthodontic treatment',
+    faqMatch: [],
+    specialistIds: ['doc-1'],
+    photos: [
+      { src: '/images/dr_sanchana_consultation_1784919412452.jpg', alt: 'Dr. N. Sanchana, orthodontist, at her consultation desk at Vihana Dental Care in Kalapatti', caption: 'Dr. N. Sanchana, MDS (Orthodontics), at the consultation desk' },
+      { src: '/images/invisalign_aligners_boxes_1784919447537.jpg', alt: 'Invisalign aligner boxes at the Vihana Dental Care aligner suite in Kalapatti', caption: 'Invisalign clear aligner suite' }
+    ],
+    sections: [
+      {
+        heading: 'Orthodontic care led by a specialist orthodontist',
+        paragraphs: [
+          'Orthodontics is the branch of dentistry that straightens teeth and corrects the bite and jaw alignment. Vihana Dental Care in Kalapatti, Coimbatore is led by Dr. N. Sanchana, who holds an MDS in Orthodontics & Dentofacial Orthopedics, has more than 8 years of clinical experience, and is Invisalign qualified and Brava Lingual Braces certified.',
+          'The same orthodontist examines you, plans the treatment and follows your progress, so the plan you are shown at the first visit is the one you are treated on.'
+        ]
+      },
+      {
+        heading: 'Braces or clear aligners: which is right for you?',
+        paragraphs: [
+          'Clear aligners such as Invisalign are nearly invisible, removable trays that you change through a planned series. They suit many adults and teenagers who want a discreet option and can wear them consistently. Fixed braces (metal, ceramic or Damon) stay on the teeth throughout treatment and are often recommended for more complex tooth movements and for younger children who may not wear removable trays reliably.',
+          'Neither is better for everyone. The choice depends on your teeth, your bite, your age and your lifestyle, which is why the first step is an orthodontic examination, not a sales conversation.'
+        ]
+      },
+      {
+        heading: 'What your first orthodontic consultation includes',
+        paragraphs: [
+          'You are examined, your concerns and goals are discussed, and the orthodontist explains whether braces, aligners or no treatment is the right option. For aligner cases a 3D digital scan and a treatment simulation show the planned result before you start. You also receive a cost estimate for the recommended treatment, so you know the commitment before you decide.'
+        ]
+      },
+      {
+        heading: 'Orthodontic treatment for children, teenagers and adults',
+        paragraphs: [
+          'Children are often first checked for orthodontic needs around the age of 7, because some jaw and bite problems are easier to guide while the child is still growing. Teenagers make up many braces and aligner patients. Adults can have orthodontic treatment at any age, provided their teeth and gums are healthy.'
+        ]
+      }
+    ]
+  },
+  {
+    kind: 'service',
     path: '/invisalign-coimbatore',
     serviceIds: ['invisalign-aligners'],
-    title: 'Invisalign & Clear Aligners in Coimbatore (Kalapatti) | Vihana Dental Care',
+    title: 'Invisalign in Coimbatore | Clear Aligners by an Orthodontist | Vihana Dental Care',
     description:
       'Invisalign and clear aligners at Vihana Dental Care, Kalapatti, Coimbatore, with Dr. N. Sanchana, MDS (Orthodontics). See the process, pricing and book an appointment.',
     h1: 'Invisalign & Clear Aligners in Coimbatore (Kalapatti)',
@@ -123,7 +174,7 @@ export const SERVICE_PAGES: ServicePageDef[] = [
     kind: 'service',
     path: '/braces-coimbatore',
     serviceIds: ['metal-braces', 'ceramic-braces', 'damon-braces', 'normal-braces'],
-    title: 'Braces in Coimbatore: Metal, Ceramic & Damon | Vihana Dental Care',
+    title: 'Braces in Coimbatore | Metal, Ceramic & Damon Braces | Vihana Dental Care',
     description:
       'Metal, ceramic and Damon braces at Vihana Dental Care, Kalapatti, Coimbatore. Compare the options, see the price ranges and book an orthodontic consultation.',
     h1: 'Braces in Coimbatore: Metal, Ceramic & Damon Braces',
@@ -370,6 +421,37 @@ export function buildServiceFaqs(def: ServicePageDef, data: PageData): { questio
       question: `How much does ${def.shortName} cost at Vihana Dental Care?`,
       answer: `${def.shortName.charAt(0).toUpperCase()}${def.shortName.slice(1)} at Vihana Dental Care is listed at ${primary.priceRange}. A cost estimate for your recommended treatment is part of your consultation.`
     });
+  } else if (def.path === '/orthodontist-coimbatore') {
+    const doctor = data.doctors.find((d) => d.id === 'doc-1');
+    if (doctor) {
+      out.push({
+        question: 'Who is the orthodontist at Vihana Dental Care?',
+        answer: `${doctor.name} (${doctor.qualification}) is the lead orthodontist and founder of Vihana Dental Care in Kalapatti, Coimbatore, with ${doctor.experienceYears}+ years of clinical experience. ${(doctor.externalTraining || []).length > 0 ? `Training and certifications: ${(doctor.externalTraining || []).join(', ')}.` : ''}`.trim()
+      });
+    }
+    out.push({
+      question: 'Which orthodontic treatments does Vihana Dental Care offer in Coimbatore?',
+      answer: `${services.map((s) => `${fixCopy(s.title)} (${s.priceRange})`).join('; ')}. The right option is decided after an orthodontic examination.`
+    });
+    out.push({
+      question: 'Should I choose Invisalign clear aligners or braces?',
+      answer:
+        'It depends on your teeth, bite, age and lifestyle. Clear aligners are nearly invisible and removable, and suit patients who can wear them consistently. Fixed braces (metal, ceramic or Damon) stay on throughout treatment and are often preferred for more complex corrections and for younger children. The orthodontist recommends one after examining you.'
+    });
+    out.push({
+      question: 'What is the right age to see an orthodontist?',
+      answer:
+        'Children are often first checked around the age of 7, so growth-related jaw and bite problems can be spotted early. Teenagers and adults can also have orthodontic treatment, provided their teeth and gums are healthy.'
+    });
+    out.push({
+      question: 'How long does orthodontic treatment take?',
+      answer:
+        'The length of treatment depends on the case and the treatment chosen. Your orthodontist gives you an estimate for your own teeth after the examination and treatment plan.'
+    });
+    out.push({
+      question: 'How much does orthodontic treatment cost in Coimbatore?',
+      answer: `At Vihana Dental Care the listed ranges are: ${services.map((s) => `${fixCopy(s.title)} ${s.priceRange}`).join('; ')}. The cost for your case depends on its complexity, and you receive a cost estimate at your consultation.`
+    });
   } else if (services.length > 1) {
     out.push({
       question: 'What types of braces does Vihana Dental Care offer?',
@@ -408,6 +490,21 @@ function openingHoursSpec() {
   ];
 }
 
+/** Dr. N. Sanchana, from the same facts the Team section shows. */
+export function doctorPersonJsonLd() {
+  return {
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#dr-n-sanchana`,
+    name: 'Dr. N. Sanchana, M.D.S.',
+    jobTitle: 'Orthodontist and founder',
+    description:
+      'Lead orthodontist at Vihana Dental Care, Kalapatti, Coimbatore. MDS in Orthodontics & Dentofacial Orthopedics, 8+ years of clinical experience, Invisalign qualified and Brava Lingual Braces certified.',
+    hasCredential: { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'MDS, Orthodontics & Dentofacial Orthopedics' },
+    knowsAbout: ['Orthodontics', 'Invisalign and clear aligners', 'Braces', 'Jaw and bite correction'],
+    worksFor: { '@id': CLINIC_ID }
+  };
+}
+
 /** The clinic's LocalBusiness entity. Deliberately has no aggregateRating or review markup. */
 export function localBusinessJsonLd() {
   return {
@@ -433,6 +530,8 @@ export function localBusinessJsonLd() {
     openingHoursSpecification: openingHoursSpec(),
     hasMap: CLINIC_INFO.googleMapsUrl,
     medicalSpecialty: 'Dentistry',
+    knowsAbout: ['Orthodontics', 'Invisalign and clear aligners', 'Braces', 'Dental implants', 'Root canal treatment', 'Pediatric dentistry', 'Dental tourism'],
+    founder: doctorPersonJsonLd(),
     areaServed: ['Kalapatti', 'Saravanampatti', 'Peelamedu', 'Nehru Nagar', 'Coimbatore'].map((name) => ({
       '@type': 'Place',
       name: name === 'Coimbatore' ? 'Coimbatore, Tamil Nadu' : `${name}, Coimbatore`
@@ -552,14 +651,14 @@ export function buildPageMeta(page: ResolvedPage, data: PageData): PageMeta {
         : {
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: 'Braces (Metal, Ceramic & Damon)',
-            serviceType: 'Orthodontic braces',
+            name: def.schemaName ?? 'Braces (Metal, Ceramic & Damon)',
+            serviceType: def.schemaServiceType ?? 'Orthodontic braces',
             url: pageUrl,
             provider: clinicRef(),
             areaServed: { '@type': 'City', name: 'Coimbatore' },
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
-              name: 'Braces at Vihana Dental Care',
+              name: def.schemaName ? 'Orthodontic treatments at Vihana Dental Care' : 'Braces at Vihana Dental Care',
               itemListElement: services.map((s) => ({
                 '@type': 'Offer',
                 itemOffered: { '@type': 'Service', name: fixCopy(s.title), description: fixCopy(s.shortDescription) },
@@ -575,6 +674,7 @@ export function buildPageMeta(page: ResolvedPage, data: PageData): PageMeta {
       ogImage: img,
       jsonLd: [
         service,
+        ...(def.path === '/orthodontist-coimbatore' ? [{ '@context': 'https://schema.org', ...doctorPersonJsonLd() }] : []),
         faqJsonLd(faqs),
         breadcrumbJsonLd([
           { name: 'Home', path: '/' },

@@ -51,7 +51,7 @@ export const CLINIC_INFO: ClinicInfo = {
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent("Vihana Dental Care, No 77, Post Office Street, Kalapatti, Coimbatore, Tamil Nadu 641048"),
   rating: 4.9,
-  totalReviews: 185,
+  totalReviews: 191,
   workingHours: {
     weekdays: "Monday - Saturday: 9:00 AM – 1:30 PM & 5:00 PM – 8:30 PM",
     sundays: "Sunday: 10:30 AM – 1:00 PM",
@@ -235,7 +235,7 @@ export const SERVICES: DentalService[] = [
       "Looks and functions like natural teeth",
       "Prevents jawbone loss and sagging",
       "Minimally invasive keyhole surgery",
-      "Lifetime warranty on implant posts"
+      "Long-term implant warranty: up to 15 years for younger patients; for older patients it depends on overall health"
     ],
     procedures: [
       "3D CBCT Bone Density Scan",
@@ -253,7 +253,7 @@ export const SERVICES: DentalService[] = [
     fullDescription: "Straighten your teeth without metal wires. Custom 3D aligner trays designed with iTero digital scanner allow you to see your transformed smile before starting treatment.",
     image: invisalignServiceImg,
     durationMinutes: 30,
-    priceRange: "₹45,000 - ₹1,50,000",
+    priceRange: "₹45,000 - ₹3,50,000",
     benefits: [
       "Nearly invisible trays",
       "Removable for eating and brushing",
@@ -387,14 +387,14 @@ export const SERVICES: DentalService[] = [
     id: "zirconia-crowns",
     title: "Zirconia Crowns & CAD/CAM Ceramic Bridges",
     category: "General",
-    shortDescription: "Computer-milled metal-free zirconia crowns with 15-year replacement guarantee.",
+    shortDescription: "Computer-milled metal-free zirconia crowns with a 10, 15 or 20-year or lifetime warranty, depending on the crown chosen.",
     fullDescription: "High-strength, bio-compatible Zirconia crowns designed using CAD/CAM digital scanners for perfect margin fit, high translucency, and natural look.",
     image: zirconiaBridgeServiceImg,
     durationMinutes: 30,
     priceRange: "₹7,500 - ₹18,000 per crown",
     benefits: [
       "Metal-free, hypoallergenic material",
-      "15-year warranty card with serial tracking",
+      "Warranty of 10, 15 or 20 years, or lifetime, depending on the crown type, on a serial-tracked warranty card",
       "Extreme durability against heavy chewing",
       "Matched to the shade of your natural teeth"
     ],

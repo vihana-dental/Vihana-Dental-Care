@@ -273,7 +273,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBooking, onRevealed }) => {
             <motion.div {...rise(0.36)} className="lg:col-span-6">
               {/* Keyword line for search: what the clinic is and where. */}
               <p className="text-base sm:text-lg font-semibold text-white leading-relaxed">
-                Dentist in Kalapatti, Coimbatore: implants, Invisalign, braces and root canals.
+                Orthodontist and dentist in Kalapatti, Coimbatore: Invisalign, braces, implants and root canals.
               </p>
               <p className="mt-3 text-sm sm:text-base text-white/60 leading-relaxed max-w-xl">
                 From Invisalign and laser root canals to routine checkups for the whole family, treatment is done gently at our clinic on Post Office Street, Kalapatti.
