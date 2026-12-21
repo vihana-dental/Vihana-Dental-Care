@@ -60,7 +60,7 @@ const STATIC_FAQS: FAQInput[] = [
   {
     order: 4,
     question: 'Is teeth whitening safe for enamel?',
-    answer: 'Absolutely. Our advanced laser teeth whitening procedure is completely safe for enamel. It removes deep stains without causing structural damage or long-term sensitivity.'
+    answer: 'Yes. Professional laser whitening is considered safe for enamel when done in the clinic. It lifts deep stains, and some patients feel mild, temporary sensitivity afterwards.'
   },
   {
     order: 5,
