@@ -12,7 +12,7 @@ export const STATIC_FAQS: FAQ[] = [
   {
     id: 'static-2', order: 2,
     question: 'What is the cost of dental implants in Coimbatore?',
-    answer: 'The cost of computer-guided dental implants at Vihana Dental Care ranges from ₹22,000 to ₹45,000 per implant, using titanium implant posts.'
+    answer: 'The cost of computer-guided dental implants at Vihana Dental Care ranges from ₹18,000 to ₹45,000 per implant, using titanium implant posts.'
   },
   {
     id: 'static-3', order: 3,

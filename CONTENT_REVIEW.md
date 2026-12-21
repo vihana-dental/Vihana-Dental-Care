@@ -14,7 +14,7 @@ only reuse existing text; where an item below affected a page, that is noted.
 
 ## 2. Implant price mismatch
 - Service card (live catalog): **₹18,000 – ₹45,000 per implant**.
-- FAQ "What is the cost of dental implants in Coimbatore?": **₹22,000 to ₹45,000 per implant** (also the fallback value in `src/data/clinicData.ts`).
+- FAQ "What is the cost of dental implants in Coimbatore?": **₹18,000 to ₹45,000 per implant** (also the fallback value in `src/data/clinicData.ts`).
 - `/dental-implants-coimbatore` shows the card price and deliberately does **not** repeat the FAQ, so the page doesn't contradict itself.
 - Same kind of drift: Invisalign is **₹45,000 – ₹3,50,000** in the live catalog but **₹45,000 – ₹1,50,000** in the built-in fallback data.
   The fallback only shows if the database is unreachable, but it should match.

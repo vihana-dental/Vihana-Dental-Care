@@ -230,7 +230,7 @@ export const SERVICES: DentalService[] = [
     fullDescription: "Our computer-guided dental implant procedures restore lost teeth with a natural look and a strong, stable bite. Using top Swiss titanium implants and 3D CBCT bone scans.",
     image: implantsServiceImg,
     durationMinutes: 45,
-    priceRange: "₹22,000 - ₹45,000 per implant",
+    priceRange: "₹18,000 - ₹45,000 per implant",
     benefits: [
       "Looks and functions like natural teeth",
       "Prevents jawbone loss and sagging",
